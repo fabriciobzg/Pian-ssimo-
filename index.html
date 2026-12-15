@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pianíssimo Ensino Musical · Escola de música em Itupeva/SP</title>
+<meta name="description" content="Aulas de música em Itupeva/SP a partir dos 4 anos: piano, teclado, violão, violino, sopros, canto e teoria musical. Presencial no centro de Itupeva ou ao vivo online. Agende uma aula experimental pelo WhatsApp.">
+<meta name="theme-color" content="#F5F0E6">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pianíssimo Ensino Musical · Itupeva/SP">
+<meta property="og:description" content="Aulas de música a partir dos 4 anos, presenciais em Itupeva ou ao vivo online. Agende uma aula experimental pelo WhatsApp.">
+<!-- PREENCHER: depois de publicar, troque pelo endereço completo do site, ex.: https://SEU-USUARIO.github.io/SEU-REPO/img/sala.jpg -->
+<meta property="og:image" content="img/sala.jpg">
+<link rel="icon" type="image/png" href="img/marca.png">
+<link rel="apple-touch-icon" href="img/marca.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicSchool",
+  "name": "Pianíssimo Ensino Musical",
+  "telephone": "+55 11 93017-0356",
+  "email": "pianissimoensinomusical@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Emílio Chechinato, 26, piso superior, Centro",
+    "addressLocality": "Itupeva",
+    "addressRegion": "SP",
+    "postalCode": "13295-166",
+    "addressCountry": "BR"
+  },
+  "openingHours": "Mo-Fr 08:00-21:00",
+  "sameAs": ["https://www.instagram.com/pianissimoensinomusical/"]
+}
+</script>
+
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --paper:#F5F0E6;
+  --paper-2:#ECE5D6;
+  --paper-3:#E3DAC7;
+  --ink:#1C1815;
+  --ink-2:#584F47;
+  --ink-3:#7A6F65;
+  --line:rgba(28,24,21,.14);
+  --line-strong:rgba(28,24,21,.28);
+  --red:#B3312E;          /* vermelho do logo da escola */
+  --red-deep:#962522;
+  --red-tint:rgba(179,49,46,.10);
+
+  --serif:"Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
+  --sans:"Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Curvas (Emil Kowalski) */
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer:cubic-bezier(0.32, 0.72, 0, 1);
+
+  --wrap:1200px;
+  --gutter:clamp(20px, 5vw, 56px);
+  --radius:12px;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  scroll-behavior:smooth;
+  scroll-padding-top:84px;
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.6;
+  font-feature-settings:"kern","liga";
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px}
+a,button,[role="button"],label,summary{touch-action:manipulation}
+button,.btn,.chip,.seg label,summary{-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:8px;z-index:100;text-decoration:none}
+.skip:focus{top:12px}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+/* colunas nunca mais largas que a tela */
+.hero-grid,.section-head,.family,.trial-grid,.school-grid,.student-grid,.contact-grid,.row-2,.courses-note{grid-template-columns:minmax(0,1fr)}
+
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:-0.02em;margin:0;font-optical-sizing:auto}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:500}
+p{margin:0}
+
+/* Pauta: cinco linhas, o motivo da marca */
+.staff{
+  display:inline-block;width:30px;height:13px;flex:none;
+  background:repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 3px);
+  opacity:.55;
+}
+.eyebrow{
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-2);
+}
+.eyebrow .staff{color:var(--red);opacity:.9}
+
+.dyn{ /* marca de dinâmica: pp, ff */
+  font-family:var(--serif);font-style:italic;font-weight:700;
+  color:var(--red);letter-spacing:-0.04em;line-height:1;
+}
+
+/* ---------- Botões ---------- */
+.btn{
+  --bg:var(--ink);--fg:var(--paper);
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:0 22px;
+  border-radius:10px;border:1px solid transparent;
+  background:var(--bg);color:var(--fg);
+  font-weight:600;font-size:16px;line-height:1.1;text-decoration:none;
+  cursor:pointer;
+  transition:transform 160ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.btn:active{transform:scale(0.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-red{--bg:var(--red);--fg:#fff}
+.btn-line{--bg:transparent;--fg:var(--ink);border-color:var(--line-strong)}
+.btn-paper{--bg:var(--paper);--fg:var(--ink)}
+.btn-sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:8px}
+@media (hover:hover) and (pointer:fine){
+  .btn-red:hover{--bg:var(--red-deep)}
+  .btn-line:hover{border-color:var(--ink)}
+  .btn:not(.btn-red):not(.btn-line):not(.btn-paper):hover{--bg:#000}
+  .btn-paper:hover{--bg:#fff}
+}
+
+/* ---------- Topo ---------- */
+.top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(245,240,230,.92);
+  -webkit-backdrop-filter:saturate(1.2) blur(10px);
+  backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top, 0px);
+}
+.top-inner{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:36px;height:36px}
+.brand-name{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1}
+.brand-name small{display:block;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
+.nav{display:none;gap:26px}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink-2);transition:color 150ms ease}
+@media (hover:hover) and (pointer:fine){ .nav a:hover{color:var(--ink)} }
+@media (min-width: 920px){ .nav{display:flex} }
+.top .btn svg{width:16px;height:16px}
+
+/* ---------- Abertura ---------- */
+.hero{padding:clamp(36px, 7vw, 88px) 0 clamp(48px, 7vw, 96px)}
+.hero-grid{display:grid;gap:40px;align-items:end}
+@media (min-width: 920px){
+  .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}
+}
+.hero h1{
+  font-size:clamp(46px, 9.6vw, 104px);
+  margin-top:22px;
+  max-width:11ch;
+}
+.hero h1 em{color:var(--red)}
+.crescendo{margin-top:26px;max-width:560px}
+.crescendo-row{display:flex;align-items:center;gap:14px}
+.crescendo .dyn{font-size:clamp(34px, 5vw, 44px)}
+.crescendo svg{flex:1 1 0;width:0;height:34px;min-width:0;overflow:visible}
+.crescendo svg line{stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.crescendo-caption{display:flex;justify-content:space-between;gap:16px;margin-top:6px;font-size:13px;color:var(--ink-3);letter-spacing:.02em}
+.lede{margin-top:28px;font-size:clamp(17px, 1.6vw, 19px);color:var(--ink-2);max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media (max-width: 559px){ .hero .hero-actions .btn{flex:1 1 100%} }
+.rating{
+  display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;
+  font-size:14.5px;color:var(--ink-2);text-decoration:none;
+  border-bottom:1px solid transparent;transition:border-color 150ms ease;
+}
+.rating b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.stars{color:var(--red);letter-spacing:2px;font-size:13px}
+@media (hover:hover) and (pointer:fine){ .rating:hover{border-color:var(--line-strong)} }
+
+.hero-photo{margin:0;position:relative}
+.hero-photo img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);
+  background:var(--paper-3);
+}
+@media (min-width: 920px){ .hero-photo img{aspect-ratio:4/5;object-position:58% 50%} }
+.hero-photo figcaption{margin-top:12px;font-size:13px;color:var(--ink-3);display:flex;gap:10px;align-items:center}
+
+/* Entrada da abertura: uma vez por visita. Título lidera; o resto acompanha. */
+@keyframes rise{from{opacity:0;transform:translateY(var(--rise, 12px))}}
+@keyframes fade{from{opacity:0}}
+@keyframes draw{from{clip-path:inset(-20% 100% -20% 0)}}
+.enter{animation:rise 600ms var(--ease-out) both;animation-delay:var(--d, 0ms)}
+.enter-fade{animation:fade 500ms ease both;animation-delay:var(--d, 0ms)}
+.draw{animation:draw 900ms var(--ease-in-out) both;animation-delay:var(--d, 0ms)}
+@media (prefers-reduced-motion: reduce){
+  .enter,.draw{animation-name:fade;animation-duration:300ms;animation-timing-function:ease}
+}
+
+/* ---------- Seções ---------- */
+.section{padding:clamp(64px, 9vw, 120px) 0;border-top:1px solid var(--line)}
+.section-head{display:grid;gap:18px;margin-bottom:clamp(36px, 5vw, 56px)}
+@media (min-width: 920px){
+  .section-head{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end;gap:64px}
+}
+.section h2{font-size:clamp(38px, 6vw, 68px);margin-top:16px}
+.section-head p{color:var(--ink-2);max-width:54ch}
+
+/* ---------- Cursos ---------- */
+.families{border-top:1px solid var(--line-strong)}
+.family{
+  display:grid;gap:14px;padding:26px 0;border-bottom:1px solid var(--line);
+}
+@media (min-width: 760px){
+  .family{grid-template-columns:minmax(200px, 3fr) minmax(0, 8fr);gap:40px;padding:30px 0}
+}
+.family h3{font-size:clamp(28px, 3.2vw, 36px);font-style:italic;display:flex;align-items:baseline;gap:12px}
+.family h3 span{font-family:var(--sans);font-style:normal;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:42px;padding:0 16px;border-radius:999px;
+  border:1px solid var(--line-strong);background:transparent;
+  font-size:15.5px;font-weight:500;color:var(--ink);cursor:pointer;
+  transition:transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.chip:active{transform:scale(0.97)}
+.chip small{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip[aria-pressed="true"] small{color:#F2B8B5}
+@media (hover:hover) and (pointer:fine){
+  .chip:hover{border-color:var(--ink)}
+}
+.courses-note{
+  display:grid;gap:18px;margin-top:40px;padding:24px;border-radius:var(--radius);
+  background:var(--paper-2);
+}
+@media (min-width: 760px){ .courses-note{grid-template-columns:1fr auto;align-items:center;padding:28px 32px} }
+.courses-note p{color:var(--ink-2);max-width:62ch}
+.courses-note strong{color:var(--ink);font-weight:600}
+
+/* ---------- Aula experimental ---------- */
+.trial{background:var(--paper-2);border-top:0}
+.trial-grid{display:grid;gap:32px}
+@media (min-width: 920px){ .trial-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:start} }
+.form{display:grid;gap:22px}
+.field{display:grid;gap:8px;position:relative}
+.field > label,.field legend{font-size:14px;font-weight:600;color:var(--ink);padding:0}
+.field legend{margin-bottom:8px}
+.field .hint{font-weight:400;color:var(--ink-3)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.control{
+  width:100%;min-height:52px;padding:0 16px;border-radius:10px;
+  border:1px solid var(--line-strong);background:var(--paper);
+  transition:border-color 150ms ease, box-shadow 150ms ease;
+  -webkit-appearance:none;appearance:none;
+}
+select.control{
+  padding-right:44px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231C1815' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 18px center;
+}
+.control:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--red-tint)}
+.row-2{display:grid;gap:22px}
+@media (min-width: 560px){ .row-2{grid-template-columns:1fr 1fr} }
+.flash{position:absolute;inset:-8px -10px;border-radius:14px;background:var(--red-tint);opacity:0;pointer-events:none}
+
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--paper);font-size:15px;font-weight:500;cursor:pointer;
+  transition:transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.seg label:active{transform:scale(0.97)}
+.seg input:checked + label{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.seg input:focus-visible + label{outline:2px solid var(--red);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){ .seg label:hover{border-color:var(--ink)} }
+
+.note{
+  position:sticky;top:96px;
+  background:var(--paper);border-radius:var(--radius);
+  border:1px solid var(--line);
+  padding:26px 24px 24px;
+  box-shadow:0 1px 0 rgba(28,24,21,.04), 0 18px 40px -24px rgba(28,24,21,.25);
+}
+.note-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.note-head > span:first-child{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.note-head .dyn{font-size:28px}
+.note-body{
+  font-size:16.5px;line-height:1.6;white-space:pre-line;min-height:7.5em;
+  padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  /* pauta discreta atrás do texto */
+}
+.note .btn{width:100%;margin-top:20px}
+.note-foot{margin-top:12px;font-size:13px;color:var(--ink-3);text-align:center}
+@media (max-width: 919px){ .note{position:static} }
+
+/* ---------- Professores ---------- */
+.teachers{display:grid;gap:clamp(36px, 4vw, 48px) 28px;grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr))}
+.teacher{display:flex;flex-direction:column}
+.teacher figure{margin:0}
+.teacher img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:var(--radius);background:var(--paper-3)}
+.teacher h3{font-size:28px;margin-top:18px}
+.teacher .role{margin-top:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);line-height:1.45}
+.teacher p.bio{margin-top:12px;color:var(--ink-2);font-size:16px}
+.teacher details{margin-top:12px}
+.teacher summary{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;
+  font-size:14.5px;font-weight:600;color:var(--ink);
+  border-bottom:1px solid var(--line-strong);padding-bottom:2px;
+}
+.teacher summary::-webkit-details-marker{display:none}
+.teacher summary::after{content:"+";font-weight:500;color:var(--red)}
+.teacher details[open] summary::after{content:"−"}
+.teacher details p{margin-top:12px;color:var(--ink-2);font-size:15.5px}
+.teacher details p + p{margin-top:10px}
+.teacher img.top{object-position:50% 4%}
+@media (max-width: 599px){
+  .teacher{display:grid;grid-template-columns:108px minmax(0,1fr);grid-template-rows:1fr auto;column-gap:18px}
+  .teacher figure{grid-row:1 / 3}
+  .teacher h3{margin-top:0;font-size:25px;align-self:end}
+  .teacher .role{font-size:12px}
+  .teacher p.bio,.teacher details{grid-column:1 / -1}
+  .teacher p.bio{margin-top:16px}
+}
+
+/* ---------- A escola ---------- */
+.school-grid{display:grid;gap:36px}
+@media (min-width: 920px){ .school-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center} }
+.school-grid figure{margin:0}
+.school-grid figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);background:var(--paper-3)}
+.school-grid figcaption{margin-top:12px;font-size:13px;color:var(--ink-3)}
+.school-text p{color:var(--ink-2);margin-top:18px;max-width:52ch}
+.school-text p:first-of-type{margin-top:22px}
+.facts{margin:32px 0 0;display:grid;gap:0;border-top:1px solid var(--line-strong)}
+.facts div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+.facts dd{margin:0;font-weight:500}
+
+/* Espaço de foto ainda sem imagem */
+.photo-slot{aspect-ratio:4/3;border-radius:var(--radius);background:var(--paper-2);display:grid;place-items:center}
+.photo-slot::before{content:"";width:44px;height:19px;background:repeating-linear-gradient(to bottom, var(--line-strong) 0 1px, transparent 1px 4.5px)}
+
+/* ---------- Área do aluno ---------- */
+.student{background:var(--ink);color:var(--paper);border-top:0}
+.student .eyebrow{color:rgba(245,240,230,.7)}
+.student-grid{display:grid;gap:28px;align-items:end}
+@media (min-width: 920px){ .student-grid{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:64px} }
+.student h2{color:var(--paper)}
+.student p{color:rgba(245,240,230,.75);margin-top:18px;max-width:50ch}
+.student .actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media (min-width: 920px){ .student .actions{align-items:stretch} }
+.student .btn-line{--fg:var(--paper);border-color:rgba(245,240,230,.35)}
+@media (hover:hover) and (pointer:fine){ .student .btn-line:hover{border-color:var(--paper)} }
+
+/* ---------- Contato / rodapé ---------- */
+.contact{border-top:0;padding-bottom:calc(clamp(64px, 9vw, 120px) + 72px)}
+@media (min-width: 920px){ .contact{padding-bottom:clamp(64px, 9vw, 120px)} }
+.contact h2{max-width:14ch}
+.contact-grid{display:grid;gap:40px;margin-top:clamp(36px, 5vw, 56px)}
+@media (min-width: 760px){ .contact-grid{grid-template-columns:repeat(3, minmax(0,1fr));gap:32px} }
+.contact-grid h3{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px;line-height:1.4}
+.contact-grid p{font-size:17px}
+.contact-grid a{text-decoration:none;border-bottom:1px solid var(--line-strong);transition:border-color 150ms ease}
+@media (hover:hover) and (pointer:fine){ .contact-grid a:hover{border-color:var(--ink)} }
+.contact-grid .muted{color:var(--ink-2);font-size:15px;margin-top:6px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(56px, 7vw, 88px);padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3)}
+.foot .brand-name{font-size:18px;color:var(--ink)}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.foot-brand img{width:28px;height:28px}
+
+/* ---------- Barra fixa no celular ---------- */
+.dock{
+  position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));z-index:50;
+  display:flex;gap:10px;align-items:center;
+  padding:8px;border-radius:16px;
+  background:rgba(28,24,21,.94);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 12px 32px -12px rgba(0,0,0,.45);
+  transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom, 0px)));
+  visibility:hidden;
+  transition:transform 220ms var(--ease-out), visibility 0s linear 220ms;
+}
+.dock.is-on{
+  transform:translateY(0);visibility:visible;
+  transition:transform 420ms var(--ease-drawer), visibility 0s;
+}
+.dock .btn{flex:1;min-height:48px}
+.dock .dock-label{flex:1;color:var(--paper);font-size:14px;line-height:1.25;padding-left:8px}
+.dock .dock-label b{display:block;font-weight:600}
+.dock .dock-label span{color:rgba(245,240,230,.65);font-size:12.5px}
+@media (min-width: 920px){ .dock{display:none} }
+@media (prefers-reduced-motion: reduce){
+  .dock{transform:none;opacity:0;transition:opacity 200ms ease, visibility 0s linear 200ms}
+  .dock.is-on{opacity:1;transition:opacity 200ms ease, visibility 0s}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol></svg>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#inicio" aria-label="Pianíssimo Ensino Musical, início">
+      <img src="img/marca.png" width="36" height="36" alt="">
+      <span class="brand-name">Pianíssimo<small>Ensino Musical</small></span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#cursos">Cursos</a>
+      <a href="#aula-experimental">Aula experimental</a>
+      <a href="#professores">Professores</a>
+      <a href="#escola">A escola</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-line btn-sm" href="https://pianissimoensinomusical.unidadeonline.com.br" target="_blank" rel="noopener">
+      Área do aluno
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ===== Abertura ===== -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow enter-fade"><span class="staff" aria-hidden="true"></span>Escola de música em Itupeva/SP</p>
+        <h1 class="enter" style="--rise:14px">Toda música começa <em>pianíssimo</em>.</h1>
+
+        <div class="crescendo" aria-hidden="true">
+          <div class="crescendo-row">
+            <span class="dyn enter-fade" style="--d:120ms">pp</span>
+            <svg class="draw" style="--d:240ms" viewBox="0 0 400 34" preserveAspectRatio="none">
+              <line x1="2" y1="17" x2="398" y2="2"/>
+              <line x1="2" y1="17" x2="398" y2="32"/>
+            </svg>
+            <span class="dyn enter-fade" style="--d:820ms">ff</span>
+          </div>
+          <div class="crescendo-caption enter-fade" style="--d:200ms"><span>a primeira aula</span><span>onde você quiser chegar</span></div>
+        </div>
+
+        <p class="lede enter" style="--d:90ms;--rise:8px">Teclas, cordas, sopros, voz e teoria musical, a partir dos 4 anos. Aulas presenciais no centro de Itupeva ou ao vivo online, com um plano de estudos montado para os seus objetivos.</p>
+
+        <div class="hero-actions enter" style="--d:160ms;--rise:6px">
+          <a class="btn btn-red js-wa" href="https://wa.me/5511930170356?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20aula%20experimental." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+            Agendar aula experimental
+          </a>
+          <a class="btn btn-line" href="#cursos">Ver cursos</a>
+        </div>
+
+        <a class="rating enter-fade" style="--d:220ms" href="https://www.google.com/maps/search/?api=1&amp;query=Pian%C3%ADssimo%20Ensino%20Musical%20Itupeva" target="_blank" rel="noopener">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span><b>4,9</b> no Google · 77 avaliações</span>
+        </a>
+      </div>
+
+      <figure class="hero-photo enter-fade" style="--d:120ms">
+        <img src="img/sala.jpg" width="1400" height="1050" alt="Sala de aula da Pianíssimo, com piano digital, cadeiras, quadro pautado e violões na parede" fetchpriority="high">
+        <figcaption><span class="staff" aria-hidden="true"></span>Nossa sala, no piso superior da Av. Emílio Chechinato</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Cursos ===== -->
+  <section class="section" id="cursos" aria-labelledby="cursos-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="staff" aria-hidden="true"></span>Cursos e instrumentos</p>
+          <h2 id="cursos-titulo">O que você quer <em>tocar</em>?</h2>
+        </div>
+        <p>Aulas presenciais ou online. Toque em um curso e a gente já deixa a sua aula experimental encaminhada. Os marcados com <em>a distância</em> acontecem pela nossa plataforma de cursos online.</p>
+      </div>
+
+      <div class="families">
+        <div class="family">
+          <h3>Teclas <span class="count"></span></h3>
+          <ul class="chips">
+            <li><button class="chip" type="button" aria-pressed="false">Piano</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Teclado</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Órgão eletrônico</button></li>
+          </ul>
+        </div>
+        <div class="family">
+          <h3>Cordas <span class="count"></span></h3>
+          <ul class="chips">
+            <li><button class="chip" type="button" aria-pressed="false">Violão clássico</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Violão popular</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Violino</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Viola de arco erudita</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Violoncelo</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Baixo elétrico</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Ukulele</button></li>
+            <li><button class="chip" type="button" aria-pressed="false" data-ead>Viola caipira <small>a distância</small></button></li>
+          </ul>
+        </div>
+        <div class="family">
+          <h3>Sopros <span class="count"></span></h3>
+          <ul class="chips">
+            <li><button class="chip" type="button" aria-pressed="false">Flauta doce</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Flauta transversal</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Clarinete</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Saxofone</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Trompete</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Trombone / trombonito</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Eufônio / bombardino</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Tuba / bombardão</button></li>
+          </ul>
+        </div>
+        <div class="family">
+          <h3>Voz e bateria <span class="count"></span></h3>
+          <ul class="chips">
+            <li><button class="chip" type="button" aria-pressed="false" data-ead>Canto <small>a distância</small></button></li>
+            <li><button class="chip" type="button" aria-pressed="false" data-ead>Bateria <small>a distância</small></button></li>
+          </ul>
+        </div>
+        <div class="family">
+          <h3>Teoria <span class="count"></span></h3>
+          <ul class="chips">
+            <li><button class="chip" type="button" aria-pressed="false">Teoria musical</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Iniciação musical</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Pozzoli</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">MSA (CCB)</button></li>
+          </ul>
+        </div>
+        <div class="family">
+          <h3>Para crianças <span class="count"></span></h3>
+          <ul class="chips">
+            <li><button class="chip" type="button" aria-pressed="false">Musicalização infantil</button></li>
+            <li><button class="chip" type="button" aria-pressed="false">Teoria kids</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="courses-note">
+        <p><strong>Instrumentos, acessórios e métodos.</strong> A escola também vende instrumentos, acessórios e livros de método. Pergunte pelo que você procura.</p>
+        <a class="btn btn-line" href="https://wa.me/5511930170356?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20consultar%20instrumentos%20e%20acess%C3%B3rios." target="_blank" rel="noopener">Consultar pelo WhatsApp</a>
+      </div>
+
+      <!-- PREENCHER (valores): se quiser mostrar mensalidades, apague o atributo "hidden" abaixo e escreva os valores reais.
+      <div class="courses-note" hidden>
+        <p><strong>Valores.</strong> ...</p>
+      </div>
+      -->
+    </div>
+  </section>
+
+  <!-- ===== Aula experimental ===== -->
+  <section class="section trial" id="aula-experimental" aria-labelledby="exp-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="staff" aria-hidden="true"></span>Aula experimental</p>
+          <h2 id="exp-titulo">Venha <em>experimentar</em>.</h2>
+        </div>
+        <p>Escolha o curso e conte um pouco sobre quem vai estudar. A mensagem sai pronta no WhatsApp da escola, é só enviar e combinar o melhor dia.</p>
+      </div>
+
+      <div class="trial-grid">
+        <form class="form" id="form-exp" novalidate>
+          <div class="field">
+            <span class="flash" aria-hidden="true"></span>
+            <label for="curso">Curso</label>
+            <select class="control" id="curso" name="curso">
+              <option value="">Ainda não sei, quero ajuda para escolher</option>
+              <optgroup label="Teclas">
+                <option>Piano</option><option>Teclado</option><option>Órgão eletrônico</option>
+              </optgroup>
+              <optgroup label="Cordas">
+                <option>Violão clássico</option><option>Violão popular</option><option>Violino</option><option>Viola de arco erudita</option><option>Violoncelo</option><option>Baixo elétrico</option><option>Ukulele</option><option>Viola caipira</option>
+              </optgroup>
+              <optgroup label="Sopros">
+                <option>Flauta doce</option><option>Flauta transversal</option><option>Clarinete</option><option>Saxofone</option><option>Trompete</option><option>Trombone / trombonito</option><option>Eufônio / bombardino</option><option>Tuba / bombardão</option>
+              </optgroup>
+              <optgroup label="Voz e bateria">
+                <option>Canto</option><option>Bateria</option>
+              </optgroup>
+              <optgroup label="Teoria">
+                <option>Teoria musical</option><option>Iniciação musical</option><option>Pozzoli</option><option>MSA (CCB)</option>
+              </optgroup>
+              <optgroup label="Para crianças">
+                <option>Musicalização infantil</option><option>Teoria kids</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend>Para quem é a aula?</legend>
+            <div class="seg">
+              <input type="radio" name="quem" id="quem-eu" value="eu" checked><label for="quem-eu">Para mim</label>
+              <input type="radio" name="quem" id="quem-filho" value="filho"><label for="quem-filho">Para meu filho ou filha</label>
+            </div>
+          </fieldset>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="idade">Idade de quem vai estudar <span class="hint">(opcional)</span></label>
+              <input class="control" id="idade" name="idade" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="next">
+            </div>
+            <div class="field">
+              <label for="nome">Seu nome <span class="hint">(opcional)</span></label>
+              <input class="control" id="nome" name="nome" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" maxlength="40">
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>Como prefere?</legend>
+            <div class="seg">
+              <input type="radio" name="modo" id="modo-pres" value="presencial" checked><label for="modo-pres">Presencial em Itupeva</label>
+              <input type="radio" name="modo" id="modo-online" value="online"><label for="modo-online">Online</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Melhor período</legend>
+            <div class="seg">
+              <input type="radio" name="periodo" id="per-qq" value="" checked><label for="per-qq">Tanto faz</label>
+              <input type="radio" name="periodo" id="per-manha" value="manhã"><label for="per-manha">Manhã</label>
+              <input type="radio" name="periodo" id="per-tarde" value="tarde"><label for="per-tarde">Tarde</label>
+              <input type="radio" name="periodo" id="per-noite" value="noite"><label for="per-noite">Noite</label>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="note" aria-labelledby="note-title">
+          <div class="note-head">
+            <span id="note-title">Sua mensagem</span>
+            <span class="dyn" aria-hidden="true">pp</span>
+          </div>
+          <p class="note-body" id="msg" aria-live="polite">Olá! Vim pelo site e gostaria de agendar uma aula experimental.</p>
+          <a class="btn btn-red js-wa" id="enviar" href="https://wa.me/5511930170356?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20aula%20experimental." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+            Enviar pelo WhatsApp
+          </a>
+          <p class="note-foot">Abre o WhatsApp da escola, (11) 93017-0356. Nada é salvo neste site.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Professores ===== -->
+  <section class="section" id="professores" aria-labelledby="prof-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="staff" aria-hidden="true"></span>Professores</p>
+          <h2 id="prof-titulo">Quem <em>ensina</em>.</h2>
+        </div>
+        <p>Cada aluno tem um plano de estudos com objetivos de curto, médio e longo prazo, conduzido por professores com formação técnica e superior em música.</p>
+      </div>
+
+      <div class="teachers">
+        <article class="teacher">
+          <figure><img src="img/lais-ferreira.jpg" width="354" height="403" alt="Laís Ferreira" loading="lazy"></figure>
+          <h3>Laís Ferreira</h3>
+          <p class="role">Fundadora e diretora</p>
+          <p class="bio">Multi-instrumentista desde a infância, formada em Música com habilitação em Piano Erudito.</p>
+          <details>
+            <summary>Formação</summary>
+            <p>Estudou teoria musical, órgão eletrônico e violão, e se aperfeiçoou em violino com Sérgio Pavan e em flauta transversal com Tainá Caballero. Formou-se em Música, Piano Erudito, sob orientação de Ulisses Dumalakas, com formação complementar em Harmonia, Estruturação Musical, História da Música, Música de Câmara e Prática Coral.</p>
+            <p>É também bacharel em Ciência da Computação, com especialização em Data Science e Inteligência Artificial.</p>
+          </details>
+        </article>
+
+        <article class="teacher">
+          <figure><img src="img/lais-turqueti.jpg" width="766" height="680" alt="Laís Turqueti" loading="lazy"></figure>
+          <h3>Laís Turqueti</h3>
+          <p class="role">Órgão eletrônico, piano, teclado, musicalização infantil e teoria musical</p>
+          <p class="bio">Técnica em Piano Erudito pelo Instituto Gomes Cardim, em Jundiaí, com capacitação em musicalização infantil.</p>
+          <details>
+            <summary>Formação</summary>
+            <p>Começou em São Paulo, estudando teoria musical e órgão eletrônico, e atuou como organista em orquestra de igreja. Em Jundiaí, sob orientação de Néia Moda, concluiu o Curso Técnico em Piano Erudito e o Curso de Aperfeiçoamento em Piano no Instituto Cultural e Musical Dr. Gomes Cardim.</p>
+            <p>Tem formação complementar em Percepção Musical, História da Música, Música de Câmara, Estruturação Musical e Prática Coral.</p>
+          </details>
+        </article>
+
+        <article class="teacher">
+          <figure><img src="img/anderson-figueredo.jpg" width="900" height="900" alt="Anderson Figueredo tocando violino" class="top" loading="lazy"></figure>
+          <h3>Anderson Figueredo</h3>
+          <p class="role">Violino, viola de arco erudita, flauta transversal e oboé</p>
+          <p class="bio">Licenciado em Educação Musical, com extensão pela UNESP em ensino coletivo de cordas e música para crianças.</p>
+          <details>
+            <summary>Formação</summary>
+            <p>Natural de Jundiaí, estuda violino desde os 11 anos, com orientação de Cecília Guida. Fez masterclasses com Maria Vischnia, Cecília Guida, Cláudio Cruz e Emmanuele Baldini.</p>
+            <p>Passou por instituições como Conservatório Modelo, Projeto Guri (Jundiaí e Vinhedo) e Instituto Gomes Cardim, com experiência em música de câmara e regência coral e orquestral.</p>
+          </details>
+        </article>
+
+        <article class="teacher">
+          <figure><img src="img/daivy-wandson.jpg" width="900" height="875" alt="Daivy Wandson tocando saxofone soprano" class="top" loading="lazy"></figure>
+          <h3>Daivy Wandson</h3>
+          <p class="role">Saxofone, flauta transversal, clarinete, violão, ukulele, cavaquinho e teoria musical</p>
+          <p class="bio">Técnico em Saxofone pelo Instituto Gomes Cardim, com formação em harmonia funcional e improvisação.</p>
+          <details>
+            <summary>Formação</summary>
+            <p>Estuda música desde os 8 anos, com o professor Adilson de Oliveira Cavalcanti, e toca em grupos e bandas desde os 15. Concluiu o Curso Técnico em Saxofone no Instituto Cultural e Musical Dr. Gomes Cardim, com Fábio Floriano.</p>
+            <p>Tem formação complementar em Interpretação Musical, Harmonia Funcional, Estruturação Musical e Improvisação.</p>
+          </details>
+        </article>
+
+        <!-- PREENCHER (novo professor): copie o bloco abaixo, tire os marcadores de comentário e troque foto, nome, instrumentos e texto.
+        <article class="teacher">
+          <figure><img src="img/nome-do-professor.jpg" width="900" height="900" alt="Nome do professor" loading="lazy"></figure>
+          <h3>Nome do professor</h3>
+          <p class="role">Instrumentos</p>
+          <p class="bio">Uma frase sobre a formação.</p>
+        </article>
+        -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== A escola ===== -->
+  <section class="section" id="escola" aria-labelledby="escola-titulo">
+    <div class="wrap school-grid">
+      <figure>
+        <img src="img/sala.jpg" width="1400" height="1050" alt="Sala de aula da Pianíssimo vista da entrada, com janelas amplas e piano digital" loading="lazy">
+        <figcaption>Piso superior · Av. Emílio Chechinato, 26 · Centro de Itupeva</figcaption>
+      </figure>
+      <div class="school-text">
+        <p class="eyebrow"><span class="staff" aria-hidden="true"></span>A escola</p>
+        <h2 id="escola-titulo">No centro de <em>Itupeva</em>.</h2>
+        <p>A Pianíssimo fica em Itupeva, na região de Jundiaí, a cerca de 30 minutos da capital paulista. Além das aulas presenciais, a escola atende alunos do Brasil inteiro com aulas ao vivo 100% online e com cursos na própria plataforma a distância.</p>
+        <p>Agende uma visita ou uma aula experimental e venha conhecer a sala.</p>
+        <dl class="facts">
+          <div><dt>Idade</dt><dd>A partir dos 4 anos</dd></div>
+          <div><dt>Aulas</dt><dd>Presenciais e ao vivo online</dd></div>
+          <div><dt>Google</dt><dd>4,9 de 5 · 77 avaliações</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- PREENCHER (mais fotos): para uma galeria, coloque as fotos em img/ e use:
+    <div class="wrap" style="display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:32px">
+      <img src="img/foto-1.jpg" width="1200" height="900" alt="Descrição da foto" loading="lazy" style="border-radius:12px;aspect-ratio:4/3;object-fit:cover">
+      <div class="photo-slot" aria-hidden="true"></div>
+    </div>
+    -->
+  </section>
+
+  <!-- PREENCHER (depoimentos): quando tiver depoimentos reais (com autorização), apague o "hidden" e preencha.
+  <section class="section" id="depoimentos" hidden>
+    <div class="wrap">
+      <p class="eyebrow"><span class="staff" aria-hidden="true"></span>Alunos</p>
+      <h2>O que dizem</h2>
+      <blockquote><p>Texto do depoimento.</p><footer>Nome, curso</footer></blockquote>
+    </div>
+  </section>
+  -->
+
+  <!-- ===== Área do aluno ===== -->
+  <section class="section student" id="area-do-aluno" aria-labelledby="aluno-titulo">
+    <div class="wrap student-grid">
+      <div>
+        <p class="eyebrow"><span class="staff" aria-hidden="true"></span>Já é aluno?</p>
+        <h2 id="aluno-titulo">Entre na <em>plataforma</em>.</h2>
+        <p>Os cursos a distância da Pianíssimo ficam na plataforma online. Use o seu acesso de aluno para entrar.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-paper" href="https://pianissimoensinomusical.unidadeonline.com.br" target="_blank" rel="noopener">
+          Entrar na área do aluno
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-line" href="https://wa.me/5511930170356?text=Ol%C3%A1!%20Sou%20aluno%20e%20preciso%20de%20ajuda%20para%20acessar%20a%20plataforma." target="_blank" rel="noopener">Ajuda com o acesso</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contato ===== -->
+  <section class="section contact" id="contato" aria-labelledby="contato-titulo">
+    <div class="wrap">
+      <p class="eyebrow"><span class="staff" aria-hidden="true"></span>Contato</p>
+      <h2 id="contato-titulo">Pronto para a <em>primeira nota</em>?</h2>
+      <div class="hero-actions">
+        <a class="btn btn-red js-wa" href="https://wa.me/5511930170356?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20aula%20experimental." target="_blank" rel="noopener">Agendar aula experimental</a>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <h3>Endereço</h3>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Em%C3%ADlio%20Chechinato%2C%2026%2C%20Itupeva%20-%20SP%2C%2013295-166" target="_blank" rel="noopener">Av. Emílio Chechinato, 26</a></p>
+          <p class="muted">Piso superior · Centro · Itupeva/SP<br>CEP 13295-166</p>
+        </div>
+        <div>
+          <h3>Fale com a escola</h3>
+          <p><a href="https://wa.me/5511930170356" target="_blank" rel="noopener">WhatsApp (11) 93017-0356</a></p>
+          <p class="muted"><a href="mailto:pianissimoensinomusical@gmail.com">pianissimoensinomusical@gmail.com</a></p>
+        </div>
+        <div>
+          <h3>Atendimento</h3>
+          <p>Segunda a sexta, 8h às 21h</p>
+          <p class="muted"><a href="https://www.instagram.com/pianissimoensinomusical/" target="_blank" rel="noopener">@pianissimoensinomusical</a> no Instagram</p>
+        </div>
+      </div>
+
+      <div class="foot">
+        <div class="foot-brand">
+          <img src="img/marca.png" width="28" height="28" alt="" loading="lazy">
+          <span class="brand-name">Pianíssimo</span>
+        </div>
+        <span>Pianíssimo Ensino Musical · Itupeva/SP</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dock" id="dock">
+  <div class="dock-label"><b>Aula experimental</b><span>Pelo WhatsApp</span></div>
+  <a class="btn btn-red" href="#aula-experimental">Agendar</a>
+</div>
+
+<script>
+(function(){
+  var PHONE = '5511930170356';
+  var form = document.getElementById('form-exp');
+  var curso = document.getElementById('curso');
+  var idade = document.getElementById('idade');
+  var nome = document.getElementById('nome');
+  var msgEl = document.getElementById('msg');
+  var enviar = document.getElementById('enviar');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function val(name){
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function clean(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
+
+  function buildMessage(){
+    var c = curso.value;
+    var quem = val('quem');
+    var modo = val('modo');
+    var per = val('periodo');
+    var n = clean(nome.value);
+    var i = (idade.value || '').replace(/\D/g, '');
+    var lines = [];
+
+    var hi = 'Olá!' + (n ? ' Meu nome é ' + n + '.' : '') + ' ';
+    if (c) {
+      lines.push(hi + 'Vim pelo site e gostaria de agendar uma aula experimental de ' + c + '.');
+    } else {
+      lines.push(hi + 'Vim pelo site e gostaria de agendar uma aula experimental. Ainda não sei qual curso escolher e queria uma orientação.');
+    }
+    if (quem === 'filho') {
+      lines.push('A aula é para meu filho ou filha' + (i ? ', de ' + i + (i === '1' ? ' ano.' : ' anos.') : '.'));
+    } else if (i) {
+      lines.push('Tenho ' + i + (i === '1' ? ' ano.' : ' anos.'));
+    }
+    var pref = modo === 'online' ? 'Prefiro aulas online' : 'Prefiro aulas presenciais em Itupeva';
+    pref += per ? ', no período da ' + per + '.' : '.';
+    lines.push(pref);
+    return lines.join('\n');
+  }
+
+  function update(){
+    var m = buildMessage();
+    msgEl.textContent = m;
+    enviar.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(m);
+    chips.forEach(function(ch){
+      ch.setAttribute('aria-pressed', String(chipName(ch) === curso.value));
+    });
+  }
+
+  function chipName(ch){
+    return clean(ch.firstChild.nodeValue);
+  }
+
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', function(e){ e.preventDefault(); });
+  idade.addEventListener('input', function(){
+    var d = idade.value.replace(/\D/g, '').slice(0, 2);
+    if (d !== idade.value) idade.value = d;
+  });
+
+  // Cursos -> pré-seleciona na aula experimental
+  var flash = curso.parentNode.querySelector('.flash');
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var name = chipName(ch);
+      curso.value = name;
+      if (ch.hasAttribute('data-ead')) {
+        var on = document.getElementById('modo-online');
+        if (on) on.checked = true;
+      }
+      update();
+      document.getElementById('aula-experimental').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+      if (flash && flash.animate) {
+        flash.animate([{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], {
+          duration: 1400, delay: reduce.matches ? 0 : 350, easing: 'ease-out'
+        });
+      }
+    });
+  });
+
+  document.querySelectorAll('.family').forEach(function(f){
+    var n = f.querySelectorAll('.chip').length, el = f.querySelector('.count');
+    if (el) el.textContent = (n < 10 ? '0' : '') + n;
+  });
+
+  update();
+
+  // Barra fixa no celular: aparece depois do botão da abertura,
+  // some quando o formulário ou o contato estão na tela.
+  var dock = document.getElementById('dock');
+  var heroCta = document.querySelector('.hero .hero-actions');
+  var hideZones = [document.getElementById('aula-experimental'), document.getElementById('contato')];
+  if ('IntersectionObserver' in window && dock && heroCta) {
+    var state = { pastHero: false, inZone: new Set() };
+    var render = function(){
+      var on = state.pastHero && state.inZone.size === 0;
+      dock.classList.toggle('is-on', on);
+      dock.setAttribute('aria-hidden', String(!on));
+    };
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        state.pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      });
+      render();
+    }).observe(heroCta);
+    var zo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) state.inZone.add(e.target); else state.inZone.delete(e.target);
+      });
+      render();
+    }, { rootMargin: '0px 0px -30% 0px' });
+    hideZones.forEach(function(z){ if (z) zo.observe(z); });
+    render();
+  }
+})();
+</script>
+</body>
+</html>
