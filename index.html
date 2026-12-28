@@ -2,6 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Segurança: só roda o script do fim deste arquivo e as fontes do Google. Se editar esse
+     script, o hash (sha256) abaixo precisa ser recalculado, senão os botões param de responder. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SNYJNL+ZIIXv/7uckOjT+7a5rVIHcNbrZ6Hm511bWLg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pianíssimo Ensino Musical · Escola de música em Itupeva/SP</title>
 <meta name="description" content="Aulas de música em Itupeva/SP a partir dos 4 anos: piano, teclado, violão, violino, sopros, canto e teoria musical. Presencial no centro de Itupeva ou ao vivo online. Agende uma aula experimental pelo WhatsApp.">
@@ -872,15 +876,22 @@ select.control{
     var el = form.querySelector('input[name="' + name + '"]:checked');
     return el ? el.value : '';
   }
-  function clean(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
+  // Tira caracteres de controle e invisíveis (inclusive os que invertem a direção
+  // do texto), junta espaços e limita o tamanho, para a mensagem sair como foi digitada.
+  var CTRL = /[\u0000-\u001F\u007F-\u009F\u2028\u2029]/g;
+  var INVIS = /[\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\uFFF9-\uFFFB]/g;
+  function clean(s, max){
+    s = String(s || '').replace(CTRL, ' ').replace(INVIS, '').replace(/\s+/g, ' ').trim();
+    return max ? Array.from(s).slice(0, max).join('').trim() : s;
+  }
 
   function buildMessage(){
     var c = curso.value;
     var quem = val('quem');
     var modo = val('modo');
     var per = val('periodo');
-    var n = clean(nome.value);
-    var i = (idade.value || '').replace(/\D/g, '');
+    var n = clean(nome.value, 40);
+    var i = (idade.value || '').replace(/\D/g, '').slice(0, 2);
     var lines = [];
 
     var hi = 'Olá!' + (n ? ' Meu nome é ' + n + '.' : '') + ' ';
